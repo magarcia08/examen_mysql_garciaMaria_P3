@@ -58,12 +58,14 @@ USE campus_pizza;
 
 Ejecuta el script:
 
-source 01_Estructura.sql;
+db_campus_pizza;
 
-3. Cargar los datos de prueba
-source 02_Datos.sql;
+3. Cargar los datos insert into dentro de
+
+db_campus_pizza;
 
 4. Verificar las tablas
+
 SHOW TABLES;
 
 🧠 Modelo Lógico (Resumen de Entidades)
@@ -88,11 +90,14 @@ Combo_Producto (productos que pertenecen a un combo)
 
 Cliente (id_cliente, nombre, correo, telefono)
 
-🔍 Consultas SQL Requeridas
+##  Consultas SQL Requeridas
 
 A continuación, se presentan las consultas solicitadas con una breve descripción lógica.
 
 #	Consulta	Descripción
+
 1	Productos más vendidos	Cuenta la cantidad total de productos vendidos agrupados por tipo.
+
 2	Total de ingresos por combo	Suma del valor de los combos vendidos.
+
 3	Pedidos para recoger vs comer en el lugar	Compara la cantidad de pedidos por tipo.

@@ -152,7 +152,103 @@ GROUP BY p.id_producto, p.tipo
 ORDER BY total_vendidos DESC;
 
 -- consula 2
+SELECT c.nombre, COUNT(dp.id_pedido), SUM(c.precio)
+FROM detalle_pedido dp
+JOIN productos p ON dp.id_producto = p.id_producto
+JOIN combo_producto cp ON p.id_producto = cp.id_producto
+JOIN combos c ON cp.id_combo = c.id_combo
+GROUP BY c.id_combo;
+
+-- consulta 3
+SELECT tipo_pedido, COUNT(*) AS total_pedidos
+FROM pedidos
+GROUP BY tipo_pedido;
+
+-- consulta 4
+SELECT a.nombre, COUNT(pa.id_adicion) AS adiciones
+FROM producto_adicion pa
+JOIN adiciones a ON pa.id_adicion = a.id_adicion
+GROUP BY a.id_adicion
+ORDER BY adiciones DESC;
 
 
+-- consulta 5
+SELECT p.tipo, SUM(dp.cantidad) AS total_vendidos
+FROM detalle_pedido dp
+JOIN productos p ON dp.id_producto = p.id_producto
+GROUP BY p.tipo;
+
+-- consulta 6
+SELECT c.nombre, AVG(dp.cantidad) 
+FROM pedidos pe
+JOIN detalle_pedido dp ON pe.id_pedido = dp.id_pedido
+JOIN productos p ON dp.id_producto = p.id_producto
+JOIN clientes c ON pe.id_cliente = c.id_cliente
+WHERE p.tipo = 'Pizza'
+GROUP BY c.id_cliente;
+
+-- consulta 7
+SELECT DAYNAME(fecha) AS dia_semana, SUM(dp.cantidad * dp.precio_unitario) AS total_ventas
+FROM pedidos pe
+JOIN detalle_pedido dp ON pe.id_pedido = dp.id_pedido
+GROUP BY dia_semana
+ORDER BY total_ventas DESC;
 
 
+-- consulta 8
+SELECT SUM(dp.cantidad) AS total_panzarottis_con_extra_queso
+FROM detalle_pedido dp
+JOIN productos p ON dp.id_producto = p.id_producto
+JOIN producto_adicion pa ON p.id_producto = pa.id_producto
+JOIN adiciones a ON pa.id_adicion = a.id_adicion
+WHERE p.tipo = 'Panzarotti' AND a.nombre LIKE '%queso%';
+
+
+-- consulta 9 
+SELECT DISTINCT pe.id_pedido
+FROM pedidos pe
+JOIN detalle_pedido dp ON pe.id_pedido = dp.id_pedido
+JOIN combo_producto cp ON dp.id_producto = cp.id_producto
+JOIN productos p ON cp.id_producto = p.id_producto
+WHERE p.tipo = 'Bebida';
+
+-- consulta 10
+SELECT c.nombre, COUNT(p.id_pedido) AS pedidos_realizados
+FROM pedidos p
+JOIN clientes c ON p.id_cliente = c.id_cliente
+WHERE p.fecha >= DATE_SUB(CURDATE(), INTERVAL 1 MONTH)
+GROUP BY c.id_cliente
+HAVING pedidos_realizados > 5;
+
+-- consulta 11
+
+SELECT p.tipo, SUM(dp.cantidad * dp.precio_unitario) AS total_ingresos
+FROM detalle_pedido dp
+JOIN productos p ON dp.id_producto = p.id_producto
+WHERE p.tipo IN ('Bebida', 'Postre', 'Otro')
+GROUP BY p.tipo;
+
+-- consulta 12
+SELECT AVG(num_adiciones) AS promedio_adiciones_por_pedido
+FROM (
+    SELECT pe.id_pedido, COUNT(pa.id_adicion) AS num_adiciones
+    FROM pedidos pe
+    JOIN detalle_pedido dp ON pe.id_pedido = dp.id_pedido
+    JOIN producto_adicion pa ON dp.id_producto = pa.id_producto
+    GROUP BY pe.id_pedido
+) AS subconsulta;
+
+-- consulta 13
+SELECT COUNT(DISTINCT dp.id_pedido) AS total_combos_vendidos
+FROM detalle_pedido dp
+JOIN combo_producto cp ON dp.id_producto = cp.id_producto
+JOIN pedidos pe ON dp.id_pedido = pe.id_pedido
+WHERE pe.fecha >= DATE_SUB(CURDATE(), INTERVAL 1 MONTH);
+
+-- consulta 14
+SELECT c.nombre
+FROM pedidos p
+JOIN clientes c ON p.id_cliente = c.id_cliente
+GROUP BY c.id_cliente
+HAVING SUM(p.tipo_pedido = 'Para llevar') > 0 
+   AND SUM(p.tipo_pedido = 'En el lugar') > 0;
