@@ -24,7 +24,7 @@ Obtener información analítica mediante consultas SQL.
 
 ## Modelo Logico 
 
-
+![alt text](https://i.ibb.co/HpnfJ1P7/Captura-desde-2025-11-07-16-01-30.png)
 
 ## Características Principales
 
