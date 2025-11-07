@@ -252,3 +252,51 @@ JOIN clientes c ON p.id_cliente = c.id_cliente
 GROUP BY c.id_cliente
 HAVING SUM(p.tipo_pedido = 'Para llevar') > 0 
    AND SUM(p.tipo_pedido = 'En el lugar') > 0;
+
+
+-- consulta 15
+SELECT COUNT(DISTINCT pa.id_producto) AS productos_personalizados
+FROM producto_adicion pa;
+
+-- consulta 16
+SELECT pe.id_pedido, COUNT(DISTINCT dp.id_producto) AS productos_diferentes
+FROM pedidos pe
+JOIN detalle_pedido dp ON pe.id_pedido = dp.id_pedido
+GROUP BY pe.id_pedido
+HAVING productos_diferentes > 3;
+
+-- consulta 17
+SELECT AVG(total_diario) AS promedio_ingresos_por_dia
+FROM (
+    SELECT DATE(fecha) AS dia, SUM(dp.cantidad * dp.precio_unitario) AS total_diario
+    FROM pedidos pe
+    JOIN detalle_pedido dp ON pe.id_pedido = dp.id_pedido
+    GROUP BY dia
+) AS subconsulta;
+
+-- consulta 18
+SELECT c.nombre
+FROM clientes c
+JOIN pedidos pe ON c.id_cliente = pe.id_cliente
+LEFT JOIN detalle_pedido dp ON pe.id_pedido = dp.id_pedido
+LEFT JOIN productos p ON dp.id_producto = p.id_producto
+LEFT JOIN producto_adicion pa ON p.id_producto = pa.id_producto
+WHERE p.tipo = 'Pizza'
+GROUP BY c.id_cliente
+HAVING (COUNT(DISTINCT pa.id_adicion) / COUNT(DISTINCT pe.id_pedido)) > 0.5;
+
+
+-- consulta 19
+SELECT 
+  (SUM(CASE WHEN p.tipo IN ('Bebida','Postre','Otro') THEN dp.cantidad * dp.precio_unitario ELSE 0 END) /
+   SUM(dp.cantidad * dp.precio_unitario)) * 100 AS porcentaje_no_elaborados
+FROM detalle_pedido dp
+JOIN productos p ON dp.id_producto = p.id_producto;
+
+-- consulta 20
+SELECT DAYNAME(fecha) AS dia_semana, COUNT(*) AS pedidos_para_llevar
+FROM pedidos
+WHERE tipo_pedido = 'Para llevar'
+GROUP BY dia_semana
+ORDER BY pedidos_para_llevar DESC
+LIMIT 1;

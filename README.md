@@ -4,6 +4,8 @@
 Campus Pizza es un sistema de gestión de base de datos diseñado para administrar de forma eficiente los productos, combos, pedidos y clientes de una pizzería.
 El propósito principal es centralizar la información y facilitar la toma de decisiones relacionadas con ventas, inventario y preferencias de los clientes.
 
+Dentro del archivo db_campus_pizza.sql se encuentra todo lo relacionado con create table, insert into, y las consultas.
+
 ##  Objetivo del Proyecto
 
 Implementar un modelo de base de datos relacional en MySQL que permita:
