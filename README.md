@@ -26,6 +26,9 @@ Obtener información analítica mediante consultas SQL.
 
 ![alt text](https://i.ibb.co/HpnfJ1P7/Captura-desde-2025-11-07-16-01-30.png)
 
+
+## Para mejor visualización: https://drive.google.com/drive/folders/1jILmQvKJ19KqF6aWLdA0fdx3g8Az1Iw6?usp=sharing
+
 ## Características Principales
 
 Gestión de Productos:
